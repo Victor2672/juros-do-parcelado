@@ -1,0 +1,5 @@
+{
+  "name": "juros-do-parcelado",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}

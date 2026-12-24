@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juros do parcelado</title>
+  <meta name="description" content="Descubra a taxa de juros real de uma compra parcelada.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-content">
+    <section class="tool-section">
+      <div class="tool-card">
+        <h1>Qual é a taxa de juros real do seu parcelado?</h1>
+        <p class="tool-lead">Informe o preço à vista, a parcela e o número de parcelas. Veja o juro que a loja cobra de verdade.</p>
+        <div class="cc-campos">
+          <label class="cc-label" for="valorAvista">Preço à vista (R$)</label>
+          <input id="valorAvista" class="tool-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 1.000,00">
+          <label class="cc-label" for="parcela">Valor de cada parcela (R$)</label>
+          <input id="parcela" class="tool-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 100,00">
+          <label class="cc-label" for="nParcelas">Número de parcelas</label>
+          <input id="nParcelas" class="tool-input" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 12">
+          <label class="cc-label" for="entrada">Entrada (R$, opcional)</label>
+          <input id="entrada" class="tool-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 0">
+          <label class="cc-checkbox"><input id="primeiraNoAto" type="checkbox"> A 1ª parcela é paga no ato (no cartão, na hora da compra)</label>
+        </div>
+        <div class="cc-exemplos">
+          <span>Testar com um exemplo:</span>
+          <button type="button" class="cc-chip" data-exemplo="1000|100|12">12x de R$ 100 em R$ 1.000</button>
+          <button type="button" class="cc-chip" data-exemplo="2000|250|10">10x de R$ 250 em R$ 2.000</button>
+          <button type="button" class="cc-chip" data-exemplo="1000|100|10">10x de R$ 100 em R$ 1.000 (sem juros)</button>
+        </div>
+        <div class="tool-buttons-row">
+          <button id="calcular" class="tool-btn">Calcular a taxa real</button>
+        </div>
+        <p id="avisoCalc" class="aviso" role="status" hidden></p>
+        <div id="jpResultado" class="cc-resultado" role="region" aria-live="polite" hidden>
+          <p id="jpTaxa" class="cc-taxa"></p>
+          <ul id="jpDetalhes" class="cc-lista"></ul>
+          <p id="jpVeredito" class="cc-veredito" hidden></p>
+          <p id="jpVereditoTexto" class="cc-texto"></p>
+          <p id="jpCdiInfo" class="cc-nota"></p>
+          <div class="cc-acoes"><button id="jpCompartilhar" type="button" class="tool-btn-outline">Compartilhar resultado</button></div>
+          <p class="cc-aviso-legal">Considera parcelas iguais e sem tarifas. Se houver seguro, taxa de cadastro ou IOF, o custo total (CET) é maior. O CDI é uma referência de rendimento antes do imposto de renda e da inflação: isto não é recomendação financeira.</p>
+        </div>
+        <p class="nota">A conta roda no seu navegador e nada do que você digita é enviado. Só a taxa CDI é buscada no Banco Central.</p>
+      </div>
+    </section>
+  </main>
+  <script src="numeros-br.js"></script>
+  <script src="indicadores.js"></script>
+  <script src="juros-parcelado.js"></script>
+</body>
+</html>
